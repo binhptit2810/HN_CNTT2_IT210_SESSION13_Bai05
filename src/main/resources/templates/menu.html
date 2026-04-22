@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý đơn thuốc</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        a { margin-right: 14px; }
+    </style>
+</head>
+<body>
+<h2>Trang quản lý Đơn thuốc</h2>
+<nav>
+    <a th:href="@{/don-thuoc}">Xem danh sách đơn thuốc</a>
+    <a th:href="@{/don-thuoc/new}">Thêm đơn thuốc mới</a>
+    <a th:href="@{/don-thuoc/search}">Tìm kiếm theo mã bệnh nhân</a>
+</nav>
+</body>
+</html>
+

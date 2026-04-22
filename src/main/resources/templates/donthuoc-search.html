@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Tìm đơn thuốc</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 14px; }
+        th, td { border: 1px solid #ddd; padding: 8px; }
+        th { background-color: #f5f5f5; }
+    </style>
+</head>
+<body>
+<h2>Tìm kiếm đơn thuốc theo mã bệnh nhân</h2>
+<p><a th:href="@{/menu}">Menu</a> | <a th:href="@{/don-thuoc}">Danh sách</a></p>
+
+<form th:action="@{/don-thuoc/search}" method="get">
+    <label>Nhập mã bệnh nhân:</label>
+    <input type="text" name="maBenhNhan" th:value="${tuKhoa}" placeholder="VD: BN001"/>
+    <button type="submit">Tìm kiếm</button>
+</form>
+
+<table>
+    <thead>
+    <tr>
+        <th>Mã đơn</th>
+        <th>Mã bệnh nhân</th>
+        <th>Tên bệnh nhân</th>
+        <th>Tên thuốc</th>
+        <th>Số lượng</th>
+        <th>Ngày kê</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:if="${#lists.isEmpty(ketQua)}">
+        <td colspan="6">Không có dữ liệu phù hợp.</td>
+    </tr>
+    <tr th:each="dt : ${ketQua}">
+        <td th:text="${dt.maDonThuoc}"></td>
+        <td th:text="${dt.benhNhan.maBenhNhan}"></td>
+        <td th:text="${dt.benhNhan.tenBenhNhan}"></td>
+        <td th:text="${dt.thuoc.tenThuoc}"></td>
+        <td th:text="${dt.soLuongThuoc}"></td>
+        <td th:text="${dt.ngayKeDon}"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
+

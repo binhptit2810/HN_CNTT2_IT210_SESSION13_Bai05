@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thông tin đơn thuốc</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        .form-row { margin-bottom: 10px; }
+        label { display: inline-block; width: 130px; }
+        .error { color: #ba1a1a; }
+        input, select, textarea { width: 280px; }
+    </style>
+</head>
+<body>
+<h2 th:text="${donThuocForm.maDonThuoc == null ? 'Thêm đơn thuốc mới' : 'Cập nhật đơn thuốc'}"></h2>
+<p><a th:href="@{/menu}">Menu</a> | <a th:href="@{/don-thuoc}">Danh sách</a></p>
+
+<p th:if="${errorMessage}" class="error" th:text="${errorMessage}"></p>
+
+<form th:object="${donThuocForm}"
+      th:action="${donThuocForm.maDonThuoc == null} ? @{/don-thuoc} : @{/don-thuoc/{id}(id=${donThuocForm.maDonThuoc})}"
+      method="post">
+
+    <div class="form-row">
+        <label>Mã bệnh nhân:</label>
+        <select th:field="*{maBenhNhan}">
+            <option value="">-- Chọn bệnh nhân --</option>
+            <option th:each="bn : ${danhSachBenhNhan}" th:value="${bn.maBenhNhan}"
+                    th:text="${bn.maBenhNhan + ' - ' + bn.tenBenhNhan}"></option>
+        </select>
+        <span class="error" th:errors="*{maBenhNhan}"></span>
+    </div>
+
+    <div class="form-row">
+        <label>Mã thuốc:</label>
+        <select th:field="*{maThuoc}">
+            <option value="">-- Chọn thuốc --</option>
+            <option th:each="t : ${danhSachThuoc}" th:value="${t.maThuoc}"
+                    th:text="${t.maThuoc + ' - ' + t.tenThuoc}"></option>
+        </select>
+        <span class="error" th:errors="*{maThuoc}"></span>
+    </div>
+
+    <div class="form-row">
+        <label>Ngày kê đơn:</label>
+        <input type="date" th:field="*{ngayKeDon}"/>
+        <span class="error" th:errors="*{ngayKeDon}"></span>
+    </div>
+
+    <div class="form-row">
+        <label>Số lượng thuốc:</label>
+        <input type="number" th:field="*{soLuongThuoc}" min="0"/>
+        <span class="error" th:errors="*{soLuongThuoc}"></span>
+    </div>
+
+    <div class="form-row">
+        <label>Ghi chú:</label>
+        <textarea th:field="*{ghiChu}" rows="3"></textarea>
+    </div>
+
+    <button type="submit">Lưu</button>
+</form>
+</body>
+</html>
+
